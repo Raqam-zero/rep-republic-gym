@@ -1,0 +1,17 @@
+# Home directory & environment files
+.*
+!.gitignore
+!eslint.config.mjs
+
+# Next.js & Node
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+
+# Logs & OS
+*.log
+.DS_Store
+
+*.tsbuildinfo

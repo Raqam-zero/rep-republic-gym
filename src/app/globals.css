@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --rr-yellow: #fff569;
+  --rr-orange: #ff4400;
+  --rr-black: #090909;
+  --rr-pure-black: #000000;
+  --rr-dark-gray: #1e1e1e;
+  --rr-gray: #5e5e5e;
+  --rr-light-gray: #fcfcfc;
+  --rr-white: #ffffff;
+}
+
+@theme inline {
+  --color-rr-yellow: var(--rr-yellow);
+  --color-rr-orange: var(--rr-orange);
+  --color-rr-black: var(--rr-black);
+  --color-rr-pure-black: var(--rr-pure-black);
+  --color-rr-dark-gray: var(--rr-dark-gray);
+  --color-rr-gray: var(--rr-gray);
+  --color-rr-light-gray: var(--rr-light-gray);
+  --color-rr-white: var(--rr-white);
+  --font-display: var(--font-clash-grotesk), "Clash Grotesk", sans-serif;
+  --font-sans: var(--font-inter-display), "Inter Display", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--rr-yellow);
+  color: var(--rr-black);
+}
+
+body {
+  background-color: var(--rr-yellow);
+  color: var(--rr-black);
+  font-family: var(--font-inter-display), "Inter Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-clash-grotesk), "Clash Grotesk", sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-inter-display), "Inter Display", sans-serif;
+}
+
+/* Rolling dual-text hover effect matching Framer reference buttons & nav links */
+.rr-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.rr-roll-inner {
+  display: block;
+  transition: transform 0.36s cubic-bezier(0.44, 0, 0.34, 0.98);
+}
+
+.rr-roll-clone {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(110%);
+  transition: transform 0.36s cubic-bezier(0.44, 0, 0.34, 0.98);
+}
+
+.group:hover .rr-roll-inner,
+.rr-roll-trigger:hover .rr-roll-inner {
+  transform: translateY(-110%);
+}
+
+.group:hover .rr-roll-clone,
+.rr-roll-trigger:hover .rr-roll-clone {
+  transform: translateY(0%);
+}
+
+/* Infinite marquee tickers */
+@keyframes rr-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.rr-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: rr-marquee 26s linear infinite;
+}
+
+.rr-marquee-track-slow {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: rr-marquee 34s linear infinite;
+}
+
+.rr-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: rr-marquee 28s linear infinite reverse;
+}
+
+.rr-marquee-wrap:hover .rr-marquee-track-slow {
+  animation-play-state: paused;
+}
+
+/* Hero scroll down arrow bounce */
+@keyframes rr-arrow-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.rr-arrow-bounce {
+  animation: rr-arrow-bounce 1.6s ease-in-out infinite;
+}
+
+/* Radix Accordion smooth height transitions */
+@keyframes rr-accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes rr-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.rr-accordion-content[data-state="open"] {
+  animation: rr-accordion-down 0.28s cubic-bezier(0.44, 0, 0.34, 0.98);
+}
+
+.rr-accordion-content[data-state="closed"] {
+  animation: rr-accordion-up 0.24s cubic-bezier(0.44, 0, 0.34, 0.98);
+}
+
+/* FAQ plus/close icon rotation (closed = 45deg '+', open = 0deg '×') */
+.rr-faq-icon {
+  transform: rotate(45deg);
+  transition: transform 0.28s cubic-bezier(0.44, 0, 0.34, 0.98);
+}
+
+[data-state="open"] > .rr-faq-icon,
+[data-state="open"] .rr-faq-icon {
+  transform: rotate(0deg);
+}
+
+/* Scroll reveal animation */
+.rr-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.55s cubic-bezier(0.44, 0, 0.56, 1),
+    transform 0.55s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.rr-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-marquee-track,
+  .rr-marquee-track-slow,
+  .rr-marquee-track-reverse,
+  .rr-arrow-bounce {
+    animation: none;
+  }
+  .rr-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
