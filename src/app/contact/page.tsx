@@ -1,11 +1,53 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import * as Select from "@radix-ui/react-select";
-import { GYM_CLUBS, PROGRAMS } from "@/data/repRepublic";
-import { CeoCard } from "@/components/CeoCard";
+import { ASSETS, GYM_CLUBS, PROGRAMS, SUBPAGE_ASSETS } from "@/data/repRepublic";
+import { OrangeTicker } from "@/components/Ticker";
+import { VisualBreakImage } from "@/components/sections/VisualBreak";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { RollingButton } from "@/components/RollingButton";
-import { LocationTabIcon, VerifiedBadgeIcon } from "@/components/icons";
+import { Reveal } from "@/components/Reveal";
+import { BlurRevealText } from "@/components/BlurRevealText";
+import {
+  ClockDuotoneIcon,
+  EnvelopeDuotoneIcon,
+  MapPinDuotoneIcon,
+  PhoneDuotoneIcon,
+  VerifiedBadgeIcon,
+} from "@/components/icons";
+
+const CONTACT_CARDS = [
+  {
+    number: "01",
+    label: "Phone",
+    value: "+1 (555) 874-2200",
+    href: "tel:+15558742200",
+    icon: "phone" as const,
+  },
+  {
+    number: "02",
+    label: "Email",
+    value: "hello@reprepublic.com",
+    href: "mailto:hello@reprepublic.com",
+    icon: "email" as const,
+  },
+  {
+    number: "03",
+    label: "Main Location",
+    value: "110 Rep Republic Blvd, Downtown Hub",
+    href: "/gym-clubs",
+    icon: "location" as const,
+  },
+  {
+    number: "04",
+    label: "Hours",
+    value: "Mon – Sun 5:30am - 10pm",
+    href: "/gym-clubs",
+    icon: "hours" as const,
+  },
+];
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -21,46 +63,89 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="w-full bg-[#FFF569] py-16 text-[#090909] md:py-24">
-      <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-12 px-4 md:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+    <div className="w-full bg-[#FFF569] text-[#090909]">
+      {/* Full-bleed Barbell Hero */}
+      <section className="relative h-[50vh] min-h-[360px] max-h-[560px] w-full overflow-hidden bg-[#090909]">
+        <Image
+          src={SUBPAGE_ASSETS.contactHero.src}
+          alt={SUBPAGE_ASSETS.contactHero.alt}
+          width={SUBPAGE_ASSETS.contactHero.width}
+          height={SUBPAGE_ASSETS.contactHero.height}
+          priority
+          sizes="100vw"
+          className="h-full w-full object-cover object-center"
+        />
+      </section>
+
+      <OrangeTicker />
+
+      {/* Get In Touch + Giant LET'S GET YOU STARTED */}
+      <section className="mx-auto max-w-[1160px] px-4 py-20 md:px-8 md:py-24">
+        <Reveal variant="down" immediate>
           <div className="inline-flex items-center gap-2 text-[15px] font-medium text-[#FF4400]">
-            <LocationTabIcon className="h-5 w-5" />
-            <span>Get Started</span>
+            <PhoneDuotoneIcon className="h-5 w-5" />
+            <span>Get In Touch</span>
           </div>
 
-          <h1 className="font-display mt-3 text-[52px] font-semibold leading-[0.95] tracking-[-0.04em] md:text-[76px]">
-            Join the Republic
+          <h1 className="font-display mt-3 text-[54px] font-bold uppercase leading-[0.88] tracking-[-0.045em] md:text-[108px] lg:text-[144px]">
+            <span className="block text-[#090909]">
+              <BlurRevealText immediate text="LET'S" />
+            </span>
+            <span className="block text-[#090909]">
+              <BlurRevealText immediate baseDelayMs={80} text="GET YOU" />
+            </span>
+            <span className="block text-[#FF4400]">
+              <BlurRevealText immediate baseDelayMs={160} text="STARTED" />
+            </span>
           </h1>
+        </Reveal>
 
-          <p className="mt-5 max-w-[400px] text-[16px] font-medium leading-[1.55] text-[#090909]/75">
-            Fill out the form and one of our coaches will reach out within 24 hours to
-            schedule your free 3-day trial and baseline movement assessment.
-          </p>
+        {/* 2x2 Yellow Bordered Contact Cards (01-04) */}
+        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {CONTACT_CARDS.map((card, idx) => (
+            <Reveal key={card.number} variant="scale" delayMs={idx * 60}>
+              <a
+                href={card.href}
+                className="group flex flex-col justify-between rounded-[10px] border border-[#090909]/30 bg-[#FFF569] p-6 transition-colors duration-200 hover:border-[#090909] hover:bg-white md:p-7"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[#FF4400]">
+                    {card.icon === "phone" && <PhoneDuotoneIcon className="h-7 w-7" />}
+                    {card.icon === "email" && <EnvelopeDuotoneIcon className="h-7 w-7" />}
+                    {card.icon === "location" && <MapPinDuotoneIcon className="h-7 w-7" />}
+                    {card.icon === "hours" && <ClockDuotoneIcon className="h-7 w-7" />}
+                  </span>
+                  <span className="text-[15px] font-medium text-[#FF4400]">
+                    {card.number}
+                  </span>
+                </div>
 
-          <div className="mt-8">
-            <CeoCard label="Talk to CEO" variant="dark" />
-          </div>
-
-          <div className="mt-10 space-y-2 border-t border-[#090909]/25 pt-6 text-[14px] font-medium text-[#090909]/80">
-            <div>New York, NY · Miami, FL</div>
-            <div>Mon – Sun · 5:30am – 10:00pm</div>
-            <div>Free 3-Day Trial — No Card Needed</div>
-          </div>
+                <div className="mt-6">
+                  <div className="text-[15px] font-medium text-[#090909]/65">
+                    {card.label}
+                  </div>
+                  <div className="font-display mt-1.5 text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#090909] md:text-[28px]">
+                    {card.value}
+                  </div>
+                </div>
+              </a>
+            </Reveal>
+          ))}
         </div>
 
-        <div className="lg:col-span-7">
-          <div className="rounded-[12px] border border-[#090909]/30 bg-white p-6 md:p-8">
+        {/* Interactive Free 3-Day Trial Form */}
+        <Reveal>
+          <div className="mt-12 rounded-[12px] border border-[#090909]/30 bg-white p-6 md:p-10">
             {submitted ? (
-              <div className="flex flex-col items-start gap-4 py-8">
+              <div className="flex flex-col items-start gap-4 py-6">
                 <VerifiedBadgeIcon className="h-10 w-10 text-[#FF4400]" />
                 <h2 className="font-display text-[32px] font-semibold leading-tight">
                   You&apos;re on the list, {name || "Athlete"}.
                 </h2>
                 <p className="text-[16px] font-medium text-[#5E5E5E]">
                   We received your inquiry for <strong>{program}</strong> at{" "}
-                  <strong>{club}</strong>. Our team will reach out within 24 hours to
-                  confirm your first session.
+                  <strong>{club}</strong>. One of our coaches will reach out within 24
+                  hours to confirm your free 3-day trial.
                 </p>
                 <RollingButton
                   onClick={() => setSubmitted(false)}
@@ -72,40 +157,51 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block text-[14px] font-semibold text-[#090909]"
-                  >
-                    Full Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Morgan"
-                    className="mt-1.5 w-full rounded-[8px] border border-[#090909]/25 bg-[#FCFCFC] px-4 py-3 text-[15px] font-medium text-[#090909] outline-none focus:border-[#FF4400]"
-                  />
+                <div className="mb-4">
+                  <h2 className="font-display text-[32px] font-semibold leading-tight tracking-[-0.03em]">
+                    Book Your Free 3-Day Trial
+                  </h2>
+                  <p className="mt-1 text-[15px] font-medium text-[#5E5E5E]">
+                    No card needed. We&apos;ll reach out within 24 hours to get you set up.
+                  </p>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block text-[14px] font-semibold text-[#090909]"
-                  >
-                    Email Address
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@example.com"
-                    className="mt-1.5 w-full rounded-[8px] border border-[#090909]/25 bg-[#FCFCFC] px-4 py-3 text-[15px] font-medium text-[#090909] outline-none focus:border-[#FF4400]"
-                  />
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-[14px] font-semibold text-[#090909]"
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Alex Morgan"
+                      className="mt-1.5 w-full rounded-[8px] border border-[#090909]/25 bg-[#FCFCFC] px-4 py-3 text-[15px] font-medium text-[#090909] outline-none focus:border-[#FF4400]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-[14px] font-semibold text-[#090909]"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="alex@example.com"
+                      className="mt-1.5 w-full rounded-[8px] border border-[#090909]/25 bg-[#FCFCFC] px-4 py-3 text-[15px] font-medium text-[#090909] outline-none focus:border-[#FF4400]"
+                    />
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -193,8 +289,12 @@ export default function ContactPage() {
               </form>
             )}
           </div>
-        </div>
-      </div>
+        </Reveal>
+      </section>
+
+      <VisualBreakImage image={ASSETS.breakSled} />
+      <OrangeTicker />
+      <FaqSection />
     </div>
   );
 }

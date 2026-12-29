@@ -8,6 +8,7 @@ import {
   PlusCloseIcon,
 } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
+import { BlurRevealText } from "@/components/BlurRevealText";
 
 export function FaqSection() {
   return (
@@ -22,9 +23,8 @@ export function FaqSection() {
             </div>
 
             <h2 className="font-display mt-3 text-[52px] font-semibold leading-[0.95] tracking-[-0.04em] text-[#090909] md:text-[76px] lg:text-[84px]">
-              Got
-              <br />
-              Questions?
+              <BlurRevealText text="Got" className="block" />
+              <BlurRevealText text="Questions?" baseDelayMs={80} className="block" />
             </h2>
           </Reveal>
 

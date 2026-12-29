@@ -637,29 +637,112 @@ export const ALL_BLOGS: BlogPost[] = [
   },
 ];
 
+export const SUBPAGE_ASSETS = {
+  aboutHero: {
+    src: "/images/sub-01.webp",
+    width: 1600,
+    height: 960,
+    alt: "Two Rep Republic athletes sprinting across a vibrant red-orange backdrop",
+  },
+  clubsHeroLeft: {
+    src: "/images/sub-17.webp",
+    width: 1260,
+    height: 1600,
+    alt: "Athlete performing an overhead barbell squat in Rep Republic training hall",
+  },
+  clubsHeroRight: {
+    src: "/images/sub-18.jpg",
+    width: 1200,
+    height: 1500,
+    alt: "Rep Republic architectural club lounge with warm illuminated ceiling panels",
+  },
+  clubsBreak: {
+    src: "/images/sub-19.webp",
+    width: 1316,
+    height: 920,
+    alt: "Athletes training inside Rep Republic facility",
+  },
+  blogHero: {
+    src: "/images/sub-24.webp",
+    width: 1600,
+    height: 1094,
+    alt: "Athlete focused between sets in a dimly lit Rep Republic gym",
+  },
+  blogArticleBreak: {
+    src: "/images/sub-22.webp",
+    width: 1418,
+    height: 1600,
+    alt: "Barbell strength training in Rep Republic studio",
+  },
+  contactHero: {
+    src: "/images/sub-23.webp",
+    width: 1600,
+    height: 926,
+    alt: "Coach cheering on an athlete holding an overhead barbell",
+  },
+} as const;
+
 export const COACHES = [
   {
-    name: "Alicia J.",
-    role: "CEO & Head Coach · ACE-CPT",
-    specialty: "Strength & Program Design",
-    image: ASSETS.ceoAvatar,
+    name: "Sierra Collins",
+    specialty: "Programs Coordinator",
+    image: {
+      src: "/images/sub-02.jpg",
+      width: 536,
+      height: 823,
+      alt: "Sierra Collins — Programs Coordinator",
+    },
   },
   {
     name: "Priya Nair",
-    role: "Mobility & Yoga Lead",
     specialty: "Yoga & Recovery",
-    image: ASSETS.marquee1,
+    image: {
+      src: "/images/sub-03.jpg",
+      width: 864,
+      height: 1080,
+      alt: "Priya Nair — Yoga & Recovery Coach",
+    },
   },
   {
-    name: "Marcus Cole",
-    role: "Powerlifting Coach · CSCS",
-    specialty: "Barbell & Strength",
-    image: ASSETS.marquee2,
+    name: "Derek Hall",
+    specialty: "HIIT & Conditioning",
+    image: {
+      src: "/images/sub-04.jpg",
+      width: 736,
+      height: 1051,
+      alt: "Derek Hall — HIIT & Conditioning Coach",
+    },
   },
   {
-    name: "Devon Brooks",
-    role: "Conditioning Director",
-    specialty: "Athletic Performance",
-    image: ASSETS.breakSled,
+    name: "Riley Holt",
+    specialty: "NASM Youth",
+    image: {
+      src: "/images/sub-05.jpg",
+      width: 932,
+      height: 1237,
+      alt: "Riley Holt — NASM Youth Coach",
+    },
   },
+  {
+    name: "Jake Morrison",
+    specialty: "Strength & Powerlifting",
+    image: {
+      src: "/images/sub-06.jpg",
+      width: 956,
+      height: 1208,
+      alt: "Jake Morrison — Strength & Powerlifting Coach",
+    },
+  },
+];
+
+export const MOMENTS_GALLERY: (MediaAsset & { rotate: string })[] = [
+  { src: "/images/sub-08.jpg", width: 736, height: 1051, alt: "Athlete overhead stretch in Rep Republic studio", rotate: "-3deg" },
+  { src: "/images/sub-09.jpg", width: 1200, height: 1479, alt: "Battle ropes conditioning workout", rotate: "2deg" },
+  { src: "/images/sub-10.jpg", width: 736, height: 1067, alt: "Boxer warming up on the floor", rotate: "-2deg" },
+  { src: "/images/sub-11.jpg", width: 736, height: 920, alt: "Sled push conditioning sprint", rotate: "3deg" },
+  { src: "/images/sub-12.jpg", width: 736, height: 1104, alt: "Dumbbell goblet squat in sunlit studio", rotate: "-2.5deg" },
+  { src: "/images/sub-13.webp", width: 1067, height: 1600, alt: "Heavy bag boxing rounds", rotate: "2deg" },
+  { src: "/images/sub-14.jpg", width: 736, height: 920, alt: "Partner mobility and warm-up session", rotate: "-2deg" },
+  { src: "/images/sub-15.jpg", width: 1920, height: 1282, alt: "Post-workout community stretch in golden light", rotate: "2.5deg" },
+  { src: "/images/sub-07.webp", width: 1600, height: 939, alt: "Turf sled drive conditioning", rotate: "-1.5deg" },
 ];

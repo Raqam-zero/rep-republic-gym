@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HOME_BLOGS } from "@/data/repRepublic";
+import { HOME_BLOGS, type BlogPost } from "@/data/repRepublic";
 import { BlogTabIcon } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
+import { BlurRevealText } from "@/components/BlurRevealText";
 
 const DESKTOP_HEIGHT_CLASSES = [
   "lg:h-[238px]",
@@ -11,7 +12,7 @@ const DESKTOP_HEIGHT_CLASSES = [
   "lg:h-[462px]",
 ];
 
-export function BlogSection() {
+export function BlogSection({ posts = HOME_BLOGS }: { posts?: BlogPost[] }) {
   return (
     <section id="blogs" className="w-full bg-[#FFF569] py-20 md:py-28">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
@@ -24,15 +25,15 @@ export function BlogSection() {
             </div>
 
             <h2 className="font-display mt-3 text-[52px] font-semibold leading-[0.95] tracking-[-0.04em] text-[#090909] md:text-[76px] lg:text-[88px]">
-              Read. Train. Repeat.
+              <BlurRevealText text="Read. Train. Repeat." />
             </h2>
           </div>
         </Reveal>
 
         {/* 4-Column Staggered-Height Blog Grid */}
         <div className="mt-14 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {HOME_BLOGS.map((post, idx) => (
-            <Reveal key={post.slug} delayMs={idx * 70}>
+          {posts.map((post, idx) => (
+            <Reveal key={post.slug} variant="scale" delayMs={idx * 70}>
               <Link href={`/blog/${post.slug}`} className="group block">
                 <div
                   className={`relative h-[260px] w-full overflow-hidden rounded-[8px] bg-[#090909] ${

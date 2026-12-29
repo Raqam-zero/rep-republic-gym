@@ -27,6 +27,7 @@ import {
 } from "@/components/icons";
 import { CeoCard } from "@/components/CeoCard";
 import { RollingButton } from "@/components/RollingButton";
+import { BlurRevealText } from "@/components/BlurRevealText";
 
 function SortableProgramRow({
   program,
@@ -104,7 +105,7 @@ export function ProgramsSection() {
             </div>
 
             <h2 className="font-display mt-3 text-[52px] font-semibold leading-[0.95] tracking-[-0.04em] text-[#090909] md:text-[72px] lg:text-[84px]">
-              Find Your Program
+              <BlurRevealText text="Find Your Program" />
             </h2>
 
             <p className="mt-5 max-w-[380px] text-[16px] font-medium leading-[1.5] text-[#090909]/70">

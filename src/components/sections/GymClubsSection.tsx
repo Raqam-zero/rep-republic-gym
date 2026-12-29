@@ -9,6 +9,7 @@ import {
   LocationTabIcon,
 } from "@/components/icons";
 import { CeoCard } from "@/components/CeoCard";
+import { BlurRevealText } from "@/components/BlurRevealText";
 
 function ClubBadgeIcon({ icon }: { icon: GymClub["badgeIcon"] }) {
   switch (icon) {
@@ -36,7 +37,7 @@ export function GymClubsSection() {
             </div>
 
             <h2 className="font-display mt-3 text-[52px] font-semibold leading-[0.95] tracking-[-0.04em] text-[#FFF569] md:text-[72px] lg:text-[84px]">
-              Our Gym Clubs
+              <BlurRevealText text="Our Gym Clubs" />
             </h2>
 
             <p className="mt-5 max-w-[360px] text-[16px] font-medium leading-[1.5] text-[#FFF569]/90">

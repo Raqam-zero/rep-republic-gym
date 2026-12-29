@@ -2,6 +2,7 @@ import Image from "next/image";
 import { TESTIMONIALS } from "@/data/repRepublic";
 import { HeartTabIcon, QuoteFillIcon, VerifiedBadgeIcon } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
+import { BlurRevealText } from "@/components/BlurRevealText";
 
 export function TestimonialsSection() {
   return (
@@ -14,7 +15,7 @@ export function TestimonialsSection() {
             <span>Testimonials</span>
           </div>
           <h2 className="font-display mt-3 text-[52px] font-semibold leading-[0.95] tracking-[-0.04em] text-[#090909] md:text-[76px] lg:text-[88px]">
-            Members&apos; Words
+            <BlurRevealText text="Members' Words" />
           </h2>
           <p className="mt-4 max-w-[520px] text-[16px] font-medium leading-[1.5] text-[#090909]/70">
             Real stories from people who showed up, put in the work, and changed their

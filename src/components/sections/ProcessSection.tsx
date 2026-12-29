@@ -10,6 +10,7 @@ import {
   ProcessTabIcon,
 } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
+import { BlurRevealText } from "@/components/BlurRevealText";
 
 function StepIcon({ iconKey, className }: { iconKey: ProcessStep["iconKey"]; className: string }) {
   switch (iconKey) {
@@ -41,7 +42,7 @@ export function ProcessSection() {
             </div>
 
             <h2 className="font-display mt-3 text-[52px] font-semibold leading-[0.95] tracking-[-0.04em] text-[#090909] md:text-[76px] lg:text-[88px]">
-              Floor to Form
+              <BlurRevealText text="Floor to Form" />
             </h2>
 
             <p className="mt-4 text-[16px] font-medium leading-[1.5] text-[#090909]/70">
