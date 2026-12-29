@@ -31,7 +31,7 @@ function StepIcon({ iconKey, className }: { iconKey: ProcessStep["iconKey"]; cla
 
 export function ProcessSection() {
   return (
-    <section id="process" className="w-full bg-[#FFF569] py-20 md:py-28">
+    <section id="process" className="relative z-[6] w-full bg-[#FFF569] py-20 md:py-28">
       <div className="mx-auto max-w-[1160px] px-4 md:px-8">
         {/* Centered Header */}
         <Reveal>

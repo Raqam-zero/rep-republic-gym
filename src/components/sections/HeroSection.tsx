@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[calc(100vh-64px)] min-h-[760px] w-full flex-col justify-between overflow-hidden bg-[#090909] text-[#FFF569]"
+      className="sticky top-16 z-[1] flex min-h-[calc(100vh-64px)] w-full flex-col justify-between overflow-clip bg-[#090909] text-[#FFF569]"
     >
       {/* Full-bleed Hero Background Image */}
       <div className="pointer-events-none absolute inset-0">

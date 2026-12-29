@@ -12,7 +12,7 @@ import { BlurRevealText } from "@/components/BlurRevealText";
 
 export function FaqSection() {
   return (
-    <section id="faqs" className="w-full bg-[#FFF569] py-20 md:py-28">
+    <section id="faqs" className="relative z-[8] w-full bg-[#FFF569] py-20 md:py-28">
       <div className="mx-auto grid max-w-[1160px] grid-cols-1 items-start gap-12 px-4 md:px-8 lg:grid-cols-12 lg:gap-12">
         {/* Left Accordion Column */}
         <div className="lg:col-span-6">

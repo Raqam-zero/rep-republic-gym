@@ -7,7 +7,7 @@ export function StatsMarqueeSection() {
   return (
     <section
       aria-label="Rep Republic club statistics"
-      className="rr-marquee-wrap w-full overflow-hidden bg-[#FFF569] py-6 md:py-10"
+      className="rr-marquee-wrap relative z-[6] w-full overflow-hidden bg-[#FFF569] py-6 md:py-10"
     >
       <div className="border-y border-[#090909]/25">
         <div className="rr-marquee-track-slow flex items-stretch">

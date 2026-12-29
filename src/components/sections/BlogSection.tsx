@@ -14,7 +14,7 @@ const DESKTOP_HEIGHT_CLASSES = [
 
 export function BlogSection({ posts = HOME_BLOGS }: { posts?: BlogPost[] }) {
   return (
-    <section id="blogs" className="w-full bg-[#FFF569] py-20 md:py-28">
+    <section id="blogs" className="relative z-[8] w-full bg-[#FFF569] py-20 md:py-28">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
         {/* Centered Header */}
         <Reveal>

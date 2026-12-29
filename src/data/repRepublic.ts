@@ -680,6 +680,24 @@ export const SUBPAGE_ASSETS = {
     height: 926,
     alt: "Coach cheering on an athlete holding an overhead barbell",
   },
+  aboutMidBreak: {
+    src: "/images/sub-07.webp",
+    width: 1600,
+    height: 939,
+    alt: "Bodybuilder resting on a gym bench with a dumbbell nearby",
+  },
+  aboutBottomBreak: {
+    src: "/images/sub-16.jpg",
+    width: 1600,
+    height: 1067,
+    alt: "Male boxer in red gloves training with a heavy punching bag",
+  },
+  contactBottomBreak: {
+    src: "/images/sub-24.webp",
+    width: 1600,
+    height: 1094,
+    alt: "Smiling group of Rep Republic members stacking hands in unity",
+  },
 } as const;
 
 export const COACHES = [

@@ -6,7 +6,7 @@ import { BlurRevealText } from "@/components/BlurRevealText";
 
 export function TestimonialsSection() {
   return (
-    <section id="testimonials" className="relative w-full bg-[#FFF569] py-24 md:py-32">
+    <section id="testimonials" className="relative z-[6] w-full bg-[#FFF569] py-24 md:py-32">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
         {/* Sticky Centered Title Behind Scrolling Cards */}
         <div className="pointer-events-none flex flex-col items-center text-center lg:sticky lg:top-[36vh] lg:z-0 lg:mb-[-180px]">

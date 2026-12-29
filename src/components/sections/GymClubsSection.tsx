@@ -26,7 +26,7 @@ function ClubBadgeIcon({ icon }: { icon: GymClub["badgeIcon"] }) {
 
 export function GymClubsSection() {
   return (
-    <section id="locations" className="w-full bg-[#FF4400] py-20 text-[#FFF569] md:py-28">
+    <section id="locations" className="relative z-[6] w-full bg-[#FF4400] py-20 text-[#FFF569] md:py-28">
       <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-12 px-4 md:px-8 lg:grid-cols-12 lg:gap-10">
         {/* Left Sticky Column */}
         <div className="lg:col-span-5">

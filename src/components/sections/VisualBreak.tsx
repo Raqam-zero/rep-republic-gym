@@ -26,10 +26,10 @@ export function VisualBreakImage({ image, className = "" }: VisualBreakImageProp
       raf = 0;
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight || 900;
-      if (rect.bottom < -100 || rect.top > vh + 100) return;
+      if (rect.bottom < -120 || rect.top > vh + 120) return;
       const progress = (vh - rect.top) / (vh + rect.height);
-      const offset = (progress - 0.5) * 64;
-      media.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.12)`;
+      const offset = (progress - 0.5) * 44;
+      media.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
     };
 
     const onScroll = () => {
@@ -47,23 +47,22 @@ export function VisualBreakImage({ image, className = "" }: VisualBreakImageProp
   return (
     <section
       ref={sectionRef}
-      className={`relative w-full overflow-hidden bg-[#090909] ${className}`}
+      className={`sticky top-0 z-[2] h-[75vh] min-h-[480px] w-full overflow-clip bg-[#090909] md:h-screen ${className}`}
     >
-      <div className="relative h-[56vh] min-h-[420px] max-h-[820px] w-full overflow-hidden md:h-[78vh]">
-        <div
-          ref={mediaRef}
-          className="h-full w-full will-change-transform"
-          style={{ transform: "scale(1.12)" }}
-        >
-          <Image
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            sizes="100vw"
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
+      <div
+        ref={mediaRef}
+        className="h-full w-full will-change-transform"
+        style={{ transform: "scale(1.08)" }}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="eager"
+          sizes="100vw"
+          className="h-full w-full object-cover object-center"
+        />
       </div>
     </section>
   );
@@ -76,17 +75,18 @@ interface VisualBreakVideoProps {
 
 export function VisualBreakVideo({ src, label }: VisualBreakVideoProps) {
   return (
-    <section aria-label={label} className="relative w-full overflow-hidden bg-[#090909]">
-      <div className="relative h-[56vh] min-h-[420px] max-h-[820px] w-full md:h-[78vh]">
-        <video
-          src={src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="h-full w-full object-cover object-center"
-        />
-      </div>
+    <section
+      aria-label={label}
+      className="sticky top-0 z-[2] h-[75vh] min-h-[480px] w-full overflow-clip bg-[#090909] md:h-screen"
+    >
+      <video
+        src={src}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="h-full w-full object-cover object-center"
+      />
     </section>
   );
 }

@@ -16,7 +16,7 @@ export function OrangeTicker() {
 
   return (
     <div
-      className="relative w-full overflow-hidden bg-[#FF4400] text-[#FFF569]"
+      className="relative z-[7] w-full overflow-hidden bg-[#FF4400] text-[#FFF569]"
       aria-label="Rep Republic motto ticker"
     >
       <div className="rr-marquee-track flex h-16 items-center">

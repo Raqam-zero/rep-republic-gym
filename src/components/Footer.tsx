@@ -33,7 +33,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="w-full overflow-hidden">
+    <footer className="relative z-20 w-full overflow-hidden">
       <OrangeTicker />
       <YellowTrialTicker />
 

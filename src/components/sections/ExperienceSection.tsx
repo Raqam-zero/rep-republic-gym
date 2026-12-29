@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="w-full bg-[#FFF569] py-20 md:py-28">
+    <section id="experience" className="relative z-[6] w-full bg-[#FFF569] py-20 md:py-28">
       <div className="mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-12 px-4 md:px-8 lg:grid-cols-2 lg:gap-16">
         {/* Left Copy Column */}
         <Reveal>
